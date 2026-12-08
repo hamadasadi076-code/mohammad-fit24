@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="محمد فیت">
+<link rel="manifest" href="manifest.webmanifest">
+<title>محمد فیت | MY BODY PRO</title>
+<style>
+:root{--bg:#101114;--panel:#1b1d22;--panel2:#23262d;--gold:#d8b45a;--text:#f5f2e9;--muted:#aaa7a0;--line:#343740;--green:#79c69a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:26px 20px 18px;background:linear-gradient(145deg,#24262c,#111216);border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800}.title{font-size:26px;font-weight:900;margin:7px 0}.sub{color:var(--muted);font-size:13px}
+main{padding:16px;max-width:760px;margin:auto;padding-bottom:90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--gold);font-size:19px;margin-top:5px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 16px}.tab{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--muted);padding:11px 4px;font-size:12px;font-weight:700}.tab.active{background:#3a3120;color:var(--gold);border-color:var(--gold)}
+h2{font-size:18px;margin:8px 0 12px}h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.day{margin:10px 0}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.exercise{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.exercise:first-of-type{border-top:0}.exercise b{font-size:14px}.exercise small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.done{accent-color:var(--gold);width:22px;height:22px}
+button,.btn{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;background:var(--gold);color:#171717;font-weight:800;font-size:13px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}input,textarea{width:100%;background:#111318;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.weekrow{display:grid;grid-template-columns:70px 1fr;gap:9px;align-items:center;margin:8px 0}.progress{height:9px;background:#333740;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0}
+.hidden{display:none}.notice{padding:11px;border-radius:12px;background:#292519;color:#e8d49b;font-size:12px;line-height:1.8;margin:12px 0}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 0}
+</style>
+</head>
+<body>
+<header><div class="brand">MY BODY PRO</div><div class="title">محمد فیت</div><div class="sub">همراه تمرینی تو در مسیر ۱۲ هفته عضله‌سازی طبیعی</div></header>
+<main>
+<div class="stats">
+ <div class="stat"><small>سن</small><strong>۲۴ سال</strong></div>
+ <div class="stat"><small>وزن مبنا</small><strong>۵۰٫۵ kg</strong></div>
+ <div class="stat"><small>برنامه</small><strong>۱۲ هفته</strong></div>
+</div>
+<div class="notice">برنامه چهارروزه مبتدی است. وزنه‌ای انتخاب کن که فرم حرکت درست بماند و حدود ۲ تا ۳ تکرار در توانت باقی باشد. در صورت درد غیرعادی تمرین را متوقف کن.</div>
+<nav>
+<button class="tab active" data-tab="plan">تمرین‌ها</button>
+<button class="tab" data-tab="progress">پیشرفت</button>
+<button class="tab" data-tab="guide">راهنما</button>
+<button class="tab" data-tab="settings">تنظیمات</button>
+</nav>
+<section id="plan">
+<h2>برنامه هفتگی</h2><p class="muted">شنبه، یکشنبه، سه‌شنبه و پنجشنبه تمرین؛ جمعه استراحت کامل.</p>
+<div id="workouts"></div>
+</section>
+<section id="progress" class="hidden">
+<h2>ثبت پیشرفت هفتگی</h2><p class="muted">وزن صبحگاهی را در شرایط مشابه ثبت کن. اطلاعات روی همین دستگاه ذخیره می‌شود.</p>
+<div id="weights"></div>
+<div class="card" style="margin-top:14px"><h3>روند افزایش وزن</h3><div id="weightSummary" class="muted">هنوز وزنی ثبت نشده است.</div></div>
+</section>
+<section id="guide" class="hidden">
+<h2>راهنمای ۱۲ هفته</h2>
+<div class="card"><h3>هفته ۱ تا ۴ · یادگیری</h3><p class="muted">هفته اول هر حرکت ۲ ست؛ از هفته دوم ست‌های برنامه. اولویت با یادگیری فرم صحیح است.</p></div>
+<div class="card" style="margin-top:10px"><h3>هفته ۵ تا ۸ · رشد تدریجی</h3><p class="muted">وقتی همه ست‌ها را با بالاترین تعداد تکرار و فرم درست انجام دادی، وزنه را حدود ۲ تا ۵ درصد افزایش بده. هفته هشتم در صورت خستگی، حجم تمرین را حدود ۳۰٪ کمتر کن.</p></div>
+<div class="card" style="margin-top:10px"><h3>هفته ۹ تا ۱۲ · تثبیت و ارزیابی</h3><p class="muted">پیشرفت تدریجی را ادامه بده، رکوردها را ثبت کن و در پایان هفته دوازدهم وزن و اندازه‌های بدن را مقایسه کن.</p></div>
+<div class="card" style="margin-top:10px"><h3>تغذیه و ریکاوری</h3><p class="muted">پروتئین روزانه حدود ۸۰ تا ۱۱۰ گرم، خواب ۷ تا ۹ ساعت و مازاد کالری ملایم را هدف بگیر. عدد کالری شروع باید با روند وزن و سطح فعالیت تنظیم شود؛ در صورت ثابت ماندن میانگین وزن طی دو هفته، کمی غذا اضافه کن.</p></div>
+</section>
+<section id="settings" class="hidden">
+<h2>تنظیمات و پشتیبان</h2>
+<div class="card"><p class="muted">اطلاعات تمرین و وزن فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود. با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p>
+<button id="export">خروجی پشتیبان اطلاعات</button>
+<label>بازیابی فایل پشتیبان JSON</label><input type="file" id="importFile" accept="application/json">
+<button class="secondary" id="reset" style="margin-top:12px">پاک‌کردن همه اطلاعات</button>
+</div>
+</section>
+<div class="footer">محمد فیت · MY BODY PRO · نسخه شخصی</div>
+</main>
+<script>
+const data=[
+{name:"شنبه · سینه، سرشانه و پشت بازو",items:[["پرس سینه دستگاه","۳ ست × ۱۰ تکرار"],["پرس بالاسینه دمبل","۳ × ۱۰"],["قفسه سینه دستگاه","۲ × ۱۲"],["نشر جانب دمبل","۳ × ۱۲"],["پرس سرشانه دستگاه","۲ × ۱۰"],["پشت بازو سیم‌کش","۲ × ۱۲"]]},
+{name:"یکشنبه · پا، باسن و شکم",items:[["پرس پا","۳ × ۱۲"],["اسکوات دمبل","۳ × ۱۰"],["پشت پا دستگاه","۳ × ۱۲"],["جلو پا دستگاه","۲ × ۱۲"],["هیپ تراست","۲ × ۱۲"],["ساق پا","۳ × ۱۵"],["کرانچ شکم","۲ × ۱۵"]]},
+{name:"سه‌شنبه · پشت، زیربغل و جلو بازو",items:[["لت سیم‌کش از جلو","۳ × ۱۰"],["قایقی سیم‌کش","۳ × ۱۲"],["پارویی دمبل","۲ × ۱۰"],["فیس پول","۲ × ۱۲"],["جلو بازو دمبل","۳ × ۱۲"],["جلو بازو چکشی","۲ × ۱۲"]]},
+{name:"پنجشنبه · تمرین ترکیبی کل بدن",items:[["اسکوات اسمیت","۲ × ۱۰"],["پرس سینه دمبل","۲ × ۱۰"],["لت سیم‌کش","۲ × ۱۲"],["ددلیفت رومانیایی دمبل","۲ × ۱۰"],["نشر جانب","۲ × ۱۲"],["پلانک","۲ × ۳۰ ثانیه"]]}
+];
+const key="mohammadFitV1";let state=JSON.parse(localStorage.getItem(key)||'{"done":{},"weights":{},"notes":""}');
+function save(){localStorage.setItem(key,JSON.stringify(state))}
+function renderWorkouts(){document.getElementById("workouts").innerHTML=data.map((d,di)=>`<div class="card day"><div class="dayhead"><h3>${d.name}</h3><span class="muted" id="count${di}"></span></div>${d.items.map((it,ii)=>{let id=di+"-"+ii;return `<div class="exercise"><div><b>${it[0]}</b><small>${it[1]}</small></div><input class="done" type="checkbox" ${state.done[id]?"checked":""} aria-label="انجام شد" data-id="${id}"></div>`}).join("")}</div>`).join("");
+document.querySelectorAll(".done").forEach(el=>el.addEventListener("change",e=>{state.done[e.target.dataset.id]=e.target.checked;save();updateCounts()}));updateCounts()}
+function updateCounts(){data.forEach((d,di)=>{let n=d.items.filter((_,ii)=>state.done[di+"-"+ii]).length;document.getElementById("count"+di).textContent=n+"/"+d.items.length+" انجام‌شده"})}
+function renderWeights(){document.getElementById("weights").innerHTML=Array.from({length:12},(_,i)=>`<div class="weekrow"><b>هفته ${i+1}</b><input inputmode="decimal" placeholder="وزن به کیلوگرم" value="${state.weights[i]||""}" data-week="${i}"></div>`).join("");
+document.querySelectorAll("[data-week]").forEach(el=>el.addEventListener("input",e=>{state.weights[e.target.dataset.week]=e.target.value;save();summary()}));summary()}
+function summary(){let vals=Object.entries(state.weights).filter(([k,v])=>v!==""&&Number.isFinite(Number(v))).sort((a,b)=>Number(a[0])-Number(b[0]));document.getElementById("weightSummary").textContent=vals.length?`آخرین وزن ثبت‌شده: ${vals[vals.length-1][1]} کیلوگرم · ثبت‌شده در ${vals.length} هفته`:"هنوز وزنی ثبت نشده است."}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["plan","progress","guide","settings"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="progress")renderWeights()}));
+document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mohammad-fit-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importFile").onchange=async e=>{try{state=JSON.parse(await e.target.files[0].text());save();renderWorkouts();renderWeights();alert("اطلاعات بازیابی شد.")}catch{alert("فایل پشتیبان معتبر نیست.")}};
+document.getElementById("reset").onclick=()=>{if(confirm("همه اطلاعات تمرین و وزن پاک شود؟")){state={done:{},weights:{},notes:""};save();renderWorkouts();renderWeights()}};
+renderWorkouts();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
